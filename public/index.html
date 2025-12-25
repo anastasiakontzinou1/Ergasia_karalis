@@ -1,0 +1,308 @@
+<!DOCTYPE html> <!--Λέει στο browser ότι αυτό το αρχείο είναι γραμμένο σε html-->
+<html lang="el"> <!--Δηλώνουμε ότι η γλώσσα της σελίδας είναι τα Ελληνικά-->
+<head> <!--Εδώ μπαίνουν πληροφορίες που δεν βλέπει ο χρήστης,άλλα είναι απαραίτητες για την λειτουργεία της σελίδας-->
+    <meta charset="UTF-8"> 
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!--Κάνει την σελίδα να φαίνεται σωστά και σε κινητά-->
+    <title>Εμμανουήλ Καραλής - Επίσημη Σελίδα</title> <!--Εδώ μπαίνει ο τίτλος που φαίνεται στο tab-->
+    <link rel="stylesheet" href="style.css"> <!--Συνδέουμε την html με την css-->
+</head>
+<body> <!--Εδώ ξεκινάει αυτό που βλέπει ο χρήστης-->
+
+<div class="grid-container">
+
+    <header>
+        <h1>ΕΜΜΑΝΟΥΗΛ ΚΑΡΑΛΗΣ</h1> <!--Εδώ είναι ο τίτλος που εμφανίζεται-->
+    </header>
+
+    <nav> <!--Δημιουργία του κύριου menu-->
+        <ul class="menu">
+            <li><a href="#" id="btn-bio" class="active">Βιογραφία</a></li>
+            <li><a href="#" id="btn-photos">Φωτογραφίες</a></li>
+            <li><a href="#" id="btn-awards">Διακρίσεις</a></li>
+            <li><a href="#" id="btn-links">Σύνδεσμοι</a></li>
+            <li><a href="#" id="btn-admin">Διαχείριση</a></li>
+        </ul>
+    </nav>
+
+    <aside> <!--Δημιουργία πλευρικής μπάρας-->
+        <div id="aside-bio" class="aside-section">
+            <h3>ΒΙΟΓΡΑΦΙΑ</h3>
+            <ul class="aside-menu"> <!--Χρησιμοποιείται για να ομαδοποιήσουμε τα μενού που ανήκουν σε κάθε βασική επιλογή (π.χ. όταν πατάς "Βιογραφία" να φαίνεται αυτό το sidebar, ενώ όταν πατάς "Φωτογραφίες" να αλλάζει).-->
+                <li id="bio-info" class="active">Βιογραφικά στοιχεία</li>
+                <li id="bio-childhood">Παιδικά χρόνια</li>
+                <li id="bio-career">Αθλητική σταδιοδρομία</li>
+                <li id="bio-records">Επιδόσεις</li>
+            </ul>
+        </div>
+
+        <div id="aside-photos" class="aside-section hidden">
+            <h3>GALLERY</h3>
+            <ul class="aside-menu">
+                <li onclick="showSection('main-photos')">Όλες οι Φωτογραφίες</li>
+            </ul>
+        </div>
+
+        <div id="aside-awards" class="aside-section hidden">
+            <h3>ΔΙΑΚΡΙΣΕΙΣ</h3>
+            <ul class="aside-menu">
+                <li onclick="loadAwards('national')">Εθνικές</li>
+                <li onclick="loadAwards('international')">Διεθνείς</li>
+                <li onclick="loadAwards('medals')">Μετάλλια</li>
+            </ul>
+        </div>
+
+        <div id="aside-links" class="aside-section hidden">
+            <h3>ΣΥΝΔΕΣΜΟΙ</h3>
+            <ul class="aside-menu">
+                <li onclick="loadLinks('videos')">Βίντεο</li>
+                <li onclick="loadLinks('interviews')">Συνεντεύξεις</li>
+                <li onclick="loadLinks('websites')">Ιστότοποι</li>
+            </ul>
+        </div>
+
+        <div id="aside-admin" class="aside-section hidden">
+            <h3>ΔΙΑΧΕΙΡΙΣΗ</h3>
+            <ul class="aside-menu">
+                <li id="li-login" onclick="showAdminSection('login-form-container')">Σύνδεση</li>
+                <li id="li-manage-awards" class="hidden" onclick="showAdminSection('manage-awards-container')">Προσθήκη Διάκρισης</li>
+                <li id="li-logout" class="hidden" onclick="logout()">Αποσύνδεση</li>
+            </ul>
+        </div>
+    </aside>
+
+    <main>
+        <div id="main-bio" class="main-section">
+           
+            <h2>Βιογραφία</h2> <!--Βάζουμε τα στοιχεία για την βιογραφία του-->
+            
+            <div id="bio-info-content" class="bio-content">
+                <p>Ο Εμμανουήλ Καραλής γεννήθηκε στις 20 Οκτωβρίου 1999 και έχει καταγωγή από τον Πύργο Ηλείας, απ’ όπου κατάγεται ο πατέρας του, Χάρης Καραλής, ενώ η μητέρα του προέρχεται από την Ουγκάντα.</p>
+                <p>Γεννήθηκε και μεγάλωσε στην Αθήνα, όπου ανέπτυξε από μικρή ηλικία την αγάπη του για τον αθλητισμό και ειδικεύτηκε στο άλμα επί κοντώ. Με ύψος 1,86 μ., ξεχωρίζει για τη δυναμική παρουσία και την τεχνική του στο αγώνισμα.</p>
+                <p>Σε αγωνιστικό επίπεδο ανήκει στον σύλλογο Ολυμπιακός Σ.Φ.Π., εκπροσωπώντας την Ελλάδα σε κορυφαίες διοργανώσεις του στίβου.</p>
+            </div>
+
+            <div id="bio-childhood-content" class="bio-content hidden">
+                <p>Ο Εμμανουήλ Καραλής μεγάλωσε στην Αθήνα και από τα παιδικά του χρόνια έδειξε έντονη κλίση προς τον αθλητισμό, δοκιμάζοντας διαφορετικά αγωνίσματα πριν βρει την πραγματική του έκφραση στο άλμα επί κοντώ.</p>
+                <p>Το οικογενειακό του περιβάλλον στάθηκε υποστηρικτικό, ωστόσο η παιδική του ηλικία δεν ήταν χωρίς δυσκολίες, καθώς έχει μιλήσει ανοιχτά για περιστατικά ρατσιστικού bullying που αντιμετώπισε λόγω της καταγωγής του.</p>
+                <p>Αντί να τον αποθαρρύνουν, αυτές οι εμπειρίες τον σκλήρυναν ψυχικά και τον ώθησαν να βρει στον αθλητισμό δύναμη, αυτοπεποίθηση και στόχους, θέτοντας τις βάσεις για τη μετέπειτα πορεία του ως αθλητή υψηλού επιπέδου.</p>
+            </div>
+
+            <div id="bio-career-content" class="bio-content hidden">
+                <p>Η αθλητική σταδιοδρομία του Εμμανουήλ Καραλή περιλαμβάνει συγκεκριμένες συνεργασίες με προπονητές και συλλόγους που σημάδεψαν την εξέλιξή του. Στα πρώτα του βήματα στον στίβο προπονήθηκε στον Πανελλήνιο Γ.Σ., όπου άρχισε να ξεχωρίζει στο άλμα επί κοντώ. Στη συνέχεια αγωνίστηκε με τα χρώματα του Γ.Σ. Ελευθέριος Βενιζέλος, ενώ αργότερα μεταγράφηκε στον Ολυμπιακό Σ.Φ.Π., σύλλογο στον οποίο ανήκει μέχρι σήμερα.</p>
+                <p>Σε προπονητικό επίπεδο έχει συνεργαστεί με τον Γιώργο Πομάσκι, ομοσπονδιακό προπονητή και υπεύθυνο των αλμάτων της εθνικής ομάδας, καθώς και με προπονητές του εξωτερικού στο πλαίσιο της προετοιμασίας του. Οι αλλαγές αυτές συνέβαλαν καθοριστικά στην καθιέρωσή του στο υψηλότερο επίπεδο του ελληνικού και διεθνούς στίβου.</p>
+            </div>
+
+            <div id="bio-records-content" class="bio-content hidden">
+                <p>Ατομικό ρεκόρ: 6.00μ (Πανελλήνιο Ρεκόρ - Ιούνιος 2024).</p>
+                <p>Είναι ο πρώτος Έλληνας αθλητής που κατάφερε να ξεπεράσει το "χρυσό" φράγμα των 6 μέτρων στο άλμα επί κοντώ.</p>
+            </div>
+        
+        </div>
+		
+		<!--Είναι η ενότητα που οργανώνει και εμφανίζει τις εικόνες με τις λεζάντες τους, παραμένοντας αρχικά κρυφή μέχρι ο χρήστης να την επιλέξει από το μενού.-->
+        <div id="main-photos" class="main-section hidden"><!--Η κλάση hidden κρατάει όλη την ενότητα κρυφή. Όταν πατάς το κουμπί "Φωτογραφίες", η JavaScript αφαιρεί το hidden και η ενότητα εμφανίζεται.-->
+            <h2>Φωτογραφίες</h2>
+            <div class="gallery"> <!--Είναι το κεντρικό που περιέχει όλες τις φώτο-->
+                <div class="photo">
+                    <img src="images/karalis1.jpg" alt="Παιδικά Χρόνια"><!--Εδώ δίνουμε την διαδρομή του αρχείου. Σε περίπτωση που δεν φορτώσει η είκονα εμφανίζεται το κείμενο-->
+                    <p>Παιδικά χρόνια</p> <!--Η επεξήγηση κάτω από την εικόνα-->
+                </div>
+                <div class="photo">
+                    <img src="images/karalis2.jpg" alt="Προπόνηση">
+                    <p>Προπόνηση</p>
+                </div>
+                <div class="photo">
+                    <img src="images/karalis3.jpg" alt="Παρίσι 2024">
+                    <p>Ολυμπιακοί Αγώνες Παρίσι 2024</p>
+                </div>
+                <div class="photo">
+                    <img src="images/karalis4.jpg" alt="Παρίσι 2024">
+                    <p>Ολυμπιακοί Αγώνες Παρίσι 2024</p>
+                </div>
+                <div class="photo">
+                    <img src="images/karalis5.jpg" alt="Παρίσι 2024">
+                    <p>Ολυμπιακοί Αγώνες Παρίσι 2024</p>
+                </div>
+                <div class="photo">
+                    <img src="images/karalis6.jpg" alt="Παρίσι 2024">
+                    <p>Ολυμπιακοί Αγώνες Παρίσι 2024</p>
+                </div>
+                <div class="photo">
+                    <img src="images/karalis8.jpg" alt="Παρίσι 2024">
+                    <p>Ολυμπιακοί Αγώνες Παρίσι 2024</p>
+                </div>
+            </div>
+        </div>
+
+        <div id="main-awards" class="main-section hidden"> <!--Είναι το μοναδικό όνομα της ενότητας ώστε να το βρίσκουμε στο java script--><!--Στην αρχή η ενότητα είναι κρυφή-->
+            <h2>Διακρίσεις</h2>
+            <div id="awards-content"><p>Επιλέξτε κατηγορία από το αριστερό μενού.</p></div> <!--Η JavaScript χρησιμοποιεί την εντολή document.getElementById("awards-content").innerHTML = ... για να διαγράψει το μήνυμα "Επιλέξτε κατηγορία..." και να βάλει στη θέση του τον πίνακα με τις διακρίσεις που έρχονται από τον server.-->
+        </div>
+
+        <div id="main-links" class="main-section hidden">
+            <h2>Σύνδεσμοι</h2>
+            <div id="links-content"><p>Επιλέξτε κατηγορία από το αριστερό μενού.</p></div>
+        </div>
+
+		<!--Είναι το κομμάτι που περιλαμβάνει την φόρμα εισόδου-->
+        <div id="main-admin" class="main-section hidden">
+            <h2>Περιοχή Διαχειριστή</h2>
+            <div id="login-form-container">
+                <form id="login-form">
+                    <h3>Είσοδος στο Σύστημα</h3>
+                    <input type="text" id="username" placeholder="Όνομα χρήστη" required><br><br> <!--Για το όνομα χρήστη-->
+                    <input type="password" id="password" placeholder="Κωδικός" required><br><br> <!--Για τον κωδικό-->
+                    <button type="submit">Σύνδεση</button>
+                </form>
+            </div>
+            <div id="manage-awards-container" class="hidden">
+                <h3>Προσθήκη Νέας Διάκρισης</h3>
+                <input type="text" id="new-year" placeholder="Έτος"><br><br> <!--To placeholder είναι  το αχνό κείμενο που φαίνεται μέσα στα κουτάκια πριν αρχίσεις να γράφεις, για να ξέρει ο χρήστης τι πρέπει να συμπληρώσει-->
+                <input type="text" id="new-event" placeholder="Διοργάνωση"><br><br>
+                <input type="text" id="new-pos" placeholder="Θέση / Μετάλλιο"><br><br>
+                <button onclick="addAward()">Αποθήκευση</button>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>2025 - Εργασία Ανάπτυξης Διαδικτυακών Εφαρμογών</p>
+    </footer>
+
+</div>
+
+<script>
+// Επιλογή βασικών στοιχείων της σελίδας για τη δυναμική διαχείριση του DOM
+const mainSections = document.querySelectorAll(".main-section");
+const asideSections = document.querySelectorAll(".aside-section");
+const bioContents = document.querySelectorAll(".bio-content");
+const menuLinks = document.querySelectorAll(".menu a");
+
+// Συνάρτηση για την εμφάνιση της κύριας ενότητας (π.χ. Βιογραφία, Φωτογραφίες)
+function showSection(id) {
+    mainSections.forEach(s => s.classList.add("hidden")); // Κρύβει όλες τις ενότητες
+    document.getElementById(id).classList.remove("hidden"); // Εμφανίζει την επιλεγμένη
+}
+
+// Συνάρτηση για την εναλλαγή των πλευρικών μενού (aside)
+function showAside(id) {
+    asideSections.forEach(s => s.classList.add("hidden"));
+    document.getElementById(id).classList.remove("hidden");
+}
+
+// Συνάρτηση για την εναλλαγή περιεχομένου μέσα στη Βιογραφία
+function showBioContent(id) {
+    bioContents.forEach(c => c.classList.add("hidden"));
+    document.getElementById(id).classList.remove("hidden");
+}
+
+// Διαχείριση της οπτικής ένδειξης (active) στο κεντρικό μενού
+function setActiveMenu(id) {
+    menuLinks.forEach(l => l.classList.remove("active"));
+    document.getElementById(id).classList.add("active");
+}
+
+// Event Listeners για το κεντρικό μενού: Διαχειρίζονται τι θα βλέπει ο χρήστης σε κάθε κλικ
+document.getElementById("btn-bio").onclick = () => { showSection("main-bio"); showAside("aside-bio"); setActiveMenu("btn-bio"); };
+document.getElementById("btn-photos").onclick = () => { showSection("main-photos"); showAside("aside-photos"); setActiveMenu("btn-photos"); };
+document.getElementById("btn-awards").onclick = () => { showSection("main-awards"); showAside("aside-awards"); setActiveMenu("btn-awards"); };
+document.getElementById("btn-links").onclick = () => { showSection("main-links"); showAside("aside-links"); setActiveMenu("btn-links"); };
+document.getElementById("btn-admin").onclick = () => { showSection("main-admin"); showAside("aside-admin"); setActiveMenu("btn-admin"); };
+
+// Event Listeners για το υπο-μενού της Βιογραφίας
+document.getElementById("bio-info").onclick = () => showBioContent("bio-info-content");
+document.getElementById("bio-childhood").onclick = () => showBioContent("bio-childhood-content");
+document.getElementById("bio-career").onclick = () => showBioContent("bio-career-content");
+document.getElementById("bio-records").onclick = () => showBioContent("bio-records-content");
+
+// Λήψη δεδομένων (Σύνδεσμοι) από τον Server μέσω API και δημιουργία πίνακα HTML
+function loadLinks(category) {
+    fetch('/api/links') // Κλήση στο backend
+        .then(res => res.json())
+        .then(data => {
+            let html = `<table border="1" cellpadding="10"><tr><th>Τίτλος</th><th>Σύνδεσμος</th></tr>`;
+            data[category].forEach(l => {
+                html += `<tr><td>${l.title}</td><td><a href="${l.url}" target="_blank">Άνοιγμα</a></td></tr>`;
+            });
+            html += `</table>`;
+            document.getElementById("links-content").innerHTML = html; // Ενημέρωση του DOM
+        });
+}
+
+// Λήψη δεδομένων (Διακρίσεις) από τον Server και δυναμική κατασκευή πίνακα
+function loadAwards(category) {
+    fetch('/api/awards')
+        .then(res => res.json())
+        .then(data => {
+            let html = `<table border="1" cellpadding="10"><tr><th>Έτος</th><th>Διοργάνωση</th><th>Θέση</th></tr>`;
+            data[category].forEach(a => {
+                html += `<tr><td>${a.year}</td><td>${a.event}</td><td>${a.position || a.medal}</td></tr>`;
+            });
+            html += `</table>`;
+            document.getElementById("awards-content").innerHTML = html;
+        });
+}
+
+// Διαχείριση της φόρμας Login: Αποστολή στοιχείων στον server με μέθοδο POST
+document.getElementById("login-form").onsubmit = (e) => {
+    e.preventDefault(); // Αποφυγή ανανέωσης της σελίδας
+    const u = document.getElementById("username").value;
+    const p = document.getElementById("password").value;
+
+    fetch('/api/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ username: u, password: p }) // Μετατροπή δεδομένων σε JSON
+    })
+    .then(res => res.json())
+    .then(data => {
+        if (data.success) {
+            alert("Επιτυχής Σύνδεση!");
+            document.getElementById("login-form-container").classList.add("hidden");
+            document.getElementById("li-login").classList.add("hidden");
+            document.getElementById("li-manage-awards").classList.remove("hidden");
+            document.getElementById("li-logout").classList.remove("hidden");
+            showAdminSection('manage-awards-container');
+        } else {
+            alert("Λάθος στοιχεία διαχειριστή.");
+        }
+    });
+};
+
+// Εμφάνιση των εργαλείων διαχείρισης μετά τη σύνδεση
+function showAdminSection(id) {
+    document.getElementById("login-form-container").classList.add("hidden");
+    document.getElementById("manage-awards-container").classList.add("hidden");
+    document.getElementById(id).classList.remove("hidden");
+}
+
+// Προσθήκη νέας διάκρισης: Στέλνει τα νέα δεδομένα στον server για μόνιμη αποθήκευση στο αρχείο JSON
+function addAward() {
+    const award = {
+        year: document.getElementById("new-year").value,
+        event: document.getElementById("new-event").value,
+        position: document.getElementById("new-pos").value
+    };
+
+    fetch('/api/awards', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ category: 'national', award: award })
+    })
+    .then(res => res.json())
+    .then(data => {
+        if(data.success) {
+            alert("Η διάκριση αποθηκεύτηκε!");
+            location.reload(); // Ανανέωση σελίδας για εμφάνιση των νέων δεδομένων
+        }
+    });
+}
+
+// Λειτουργία αποσύνδεσης (επαναφορά σελίδας)
+function logout() {
+    location.reload();
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,44 @@
+{
+  "videos": [
+    {
+      "title": "Ιστορικό άλμα 6.00μ - Πανελλήνιο Ρεκόρ",
+      "url": "https://www.youtube.com/watch?v=uRbMNSmJw6c"
+    },
+    {
+      "title": "Χάλκινο Μετάλλιο - Ολυμπιακοί Αγώνες Παρίσι 2024",
+      "url": "https://www.youtube.com/watch?v=FOsTCmtACLU"
+    },
+    {
+      "title": "Τα καλύτερα στιγμιότυπα - Diamond League",
+      "url": "https://www.youtube.com/watch?v=GmxaJNCGZVk"
+    }
+  ],
+  "interviews": [
+    {
+      "title": "Συνέντευξη για το Χάλκινο Μετάλλιο στο Παρίσι",
+      "url": "https://www.youtube.com/watch?v=D0zmnckOShs"
+    },
+    {
+      "title": "Ενώπιος Ενωπίω - Νίκος Χατζηνικολάου",
+      "url": "https://www.antenna.gr/Society/article/4/980910/o-emmanoyil-karalis--enopios-enopio-me-ton-niko-xatzinikolaoy"
+    },
+    {
+      "title": "Συνέντευξη για τα παιδικά χρόνια και τον ρατσισμό",
+      "url": "https://www.youtube.com/watch?v=5uHfTWAbSiU"
+    }
+  ],
+  "websites": [
+    {
+      "title": "Wikipedia – Εμμανουήλ Καραλής",
+      "url": "https://el.wikipedia.org/wiki/Εμμανουήλ_Καραλής"
+    },
+    {
+      "title": "ΣΕΓΑΣ – Επίσημο Προφίλ Αθλητή",
+      "url": "https://www.segas.gr"
+    },
+    {
+      "title": "World Athletics - Karalis Profile",
+      "url": "https://worldathletics.org/athletes/greece/emmanouil-karalis-14639451"
+    }
+  ]
+}
